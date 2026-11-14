@@ -1,10 +1,12 @@
 # DFT em tempo real: média móvel, FFT e análise de sinal de tensão
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lucasoa/pds-dft-tempo-real/blob/main/dft_tempo_real.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Iucasoa/pds-dft-tempo-real/blob/main/dft_tempo_real.ipynb)
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
 Projeto em Python que implementa **do zero** e **em tempo real (amostra a amostra)** uma média móvel, uma FFT radix-2, uma DFT deslizante com janela de Hann, o cálculo de SNR e estimadores de frequência por derivada de fase. Os algoritmos são aplicados a um sinal real de tensão da rede elétrica.
+
+Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Frequência e Conteúdo Harmônico de Tensão por DFT Janelada: Uma Implementação Amostra a Amostra Orientada a Sistemas Embarcados"**. O PDF e o código-fonte LaTeX do artigo estão na pasta [`artigo/`](artigo/), e o sinal de tensão analisado está em [`Sinal_Tensao.mat`](Sinal_Tensao.mat). Todos os números e figuras do artigo podem ser reproduzidos com o notebook deste repositório.
 
 ## Resultados em destaque
 
@@ -13,9 +15,10 @@ Projeto em Python que implementa **do zero** e **em tempo real (amostra a amostr
 | Frequência de amostragem do registro | **10 kHz**, deduzida por detecção de passagens por zero (o `.mat` não informa) |
 | Fundamental (FFT) | **≈ 59,92 Hz**, com 126,6 V RMS |
 | Harmônicas significativas | 2ª, 3ª, **5ª** (a mais forte, 1,1 % da fundamental), 7ª, 17ª e 19ª |
+| Distorção harmônica total (DHT) | **≈ 1,3 %** |
 | SNR | **≈ 31,1 dB** (SINAD ≈ 30,4 dB) |
 | Frequência de amostragem mais adequada | **7680 Hz** (128 amostras por ciclo de 60 Hz) |
-| Eventos detectados | afundamento de tensão em ≈ 7,8 s e elevação/transitório em ≈ 21,8 s |
+| Eventos detectados | afundamento de tensão de 0,855 p.u. em ≈ 7,9 s e elevação de 1,178 p.u. em ≈ 21,9 s |
 | Frequência fundamental por dφ/dt | **≈ 59,92 Hz** (confere com FFT e passagens por zero) |
 | Frequência da 3ª harmônica por dφ/dt | **≈ 179,9 Hz** (f₃/f₁ ≈ 3,00) |
 
@@ -79,17 +82,18 @@ O registro tem 269 503 amostras de tensão de fase. Antes das etapas, o notebook
 
 ## Como executar
 
-**No Google Colab:** clique no botão "Abrir no Colab" no topo, vá em *Ambiente de execução → Executar tudo* e, na parte 2, envie o `Sinal_Tensao.mat` quando o notebook pedir.
+**No Google Colab:** clique no botão "Abrir no Colab" no topo e vá em *Ambiente de execução → Executar tudo*. Na parte 2, o notebook baixa o `Sinal_Tensao.mat` direto deste repositório. Se não houver acesso à internet, ele pede o upload do arquivo.
 
 **Localmente:**
 
 ```bash
-git clone https://github.com/lucasoa/pds-dft-tempo-real.git
+git clone https://github.com/Iucasoa/pds-dft-tempo-real.git
 cd pds-dft-tempo-real
 pip install -r requirements.txt
-# coloque o Sinal_Tensao.mat na mesma pasta do notebook
 jupyter notebook dft_tempo_real.ipynb
 ```
+
+O `Sinal_Tensao.mat` já vem junto no clone, na mesma pasta do notebook.
 
 O notebook já está salvo com todas as saídas, então dá para ver gráficos e resultados sem executar nada.
 
@@ -98,6 +102,8 @@ O notebook já está salvo com todas as saídas, então dá para ver gráficos e
 ```
 .
 ├── dft_tempo_real.ipynb   # notebook completo, com saídas
+├── Sinal_Tensao.mat       # sinal de tensão analisado na parte 2
+├── artigo/                # artigo em PDF e código-fonte LaTeX (IEEEtran)
 ├── figuras/               # gráficos usados neste README
 ├── requirements.txt
 └── README.md
@@ -105,7 +111,25 @@ O notebook já está salvo com todas as saídas, então dá para ver gráficos e
 
 ## Dados
 
-O arquivo `Sinal_Tensao.mat`, com o sinal de tensão usado na parte 2, não está incluído neste repositório. Coloque-o na mesma pasta do notebook para rodar localmente (no Colab, o notebook pede o upload).
+**`Sinal_Tensao.mat`:** registro de tensão de fase da rede elétrica, com 269 503 amostras (≈ 27 s), guardado na variável `Tensao_fase`. O arquivo não informa a frequência de amostragem; o notebook a deduz como 10 kHz. Há uma amostra NaN no registro, tratada no início da parte 2.
+
+Para ler o sinal fora do notebook:
+
+```python
+import scipy.io as sio
+v = sio.loadmat("Sinal_Tensao.mat")["Tensao_fase"].ravel()
+```
+
+**Sinal da parte 1:** a senoide de 60 Hz amostrada a 5 kHz (5 períodos) é gerada dentro do próprio notebook, então não precisa de arquivo.
+
+## Artigo
+
+A pasta [`artigo/`](artigo/) traz o artigo completo no formato de conferência do IEEE:
+
+- o **PDF** pronto para leitura;
+- o **código-fonte LaTeX** (`main.tex`, `IEEEtran.cls` e a pasta `figuras/` com as figuras em PDF vetorial).
+
+Para editar ou recompilar, envie o conteúdo da pasta ao Overleaf (*New Project → Upload Project*) ou compile localmente com `pdflatex main.tex` duas vezes.
 
 ## Autores
 
