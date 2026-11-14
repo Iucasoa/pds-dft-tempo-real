@@ -103,7 +103,7 @@ O notebook já está salvo com todas as saídas, então dá para ver gráficos e
 .
 ├── dft_tempo_real.ipynb   # notebook completo, com saídas
 ├── Sinal_Tensao.mat       # sinal de tensão analisado na parte 2
-├── artigo/                # artigo em PDF e código-fonte LaTeX (IEEEtran)
+├── artigo/                # artigo em PDF
 ├── figuras/               # gráficos usados neste README
 ├── requirements.txt
 └── README.md
@@ -127,9 +127,6 @@ v = sio.loadmat("Sinal_Tensao.mat")["Tensao_fase"].ravel()
 A pasta [`artigo/`](artigo/) traz o artigo completo no formato de conferência do IEEE:
 
 - o **PDF** pronto para leitura;
-- o **código-fonte LaTeX** (`main.tex`, `IEEEtran.cls` e a pasta `figuras/` com as figuras em PDF vetorial).
-
-Para editar ou recompilar, envie o conteúdo da pasta ao Overleaf (*New Project → Upload Project*) ou compile localmente com `pdflatex main.tex` duas vezes.
 
 ## Autores
 
