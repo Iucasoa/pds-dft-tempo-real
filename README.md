@@ -6,7 +6,7 @@
 
 Projeto em Python que implementa **do zero** e **em tempo real (amostra a amostra)** uma média móvel, uma FFT radix-2, uma DFT deslizante com janela de Hann, o cálculo de SNR e estimadores de frequência por derivada de fase. Os algoritmos são aplicados a um sinal real de tensão da rede elétrica.
 
-Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Frequência e Conteúdo Harmônico de Tensão por DFT Janelada: Uma Implementação Amostra a Amostra Orientada a Sistemas Embarcados"**. O PDF e o código-fonte LaTeX do artigo estão na pasta [`artigo/`](artigo/), e o sinal de tensão analisado está em [`Sinal_Tensao.mat`](Sinal_Tensao.mat). Todos os números e figuras do artigo podem ser reproduzidos com o notebook deste repositório.
+Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Frequência e Conteúdo Harmônico de Tensão por DFT Janelada: Uma Implementação Amostra a Amostra Orientada a Sistemas Embarcados"**. O PDF do artigo esta na pasta [`artigo/`](artigo/), e o sinal de tensão analisado está em [`Sinal_Tensao.mat`](Sinal_Tensao.mat). Todos os números e figuras do artigo podem ser reproduzidos com o notebook deste repositório.
 
 ## Resultados em destaque
 
