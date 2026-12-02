@@ -6,7 +6,7 @@
 
 Projeto em Python que implementa **do zero** e **em tempo real (amostra a amostra)** uma média móvel, uma FFT radix-2, uma DFT deslizante com janela de Hann, o cálculo de SNR e estimadores de frequência por derivada de fase. Os algoritmos são aplicados a um sinal real de tensão da rede elétrica.
 
-Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Frequência e Conteúdo Harmônico de Tensão por DFT Janelada: Uma Implementação Amostra a Amostra Orientada a Sistemas Embarcados"**. O PDF do artigo esta na pasta [`artigo/`](artigo/), e o sinal de tensão analisado está em [`Sinal_Tensao.mat`](Sinal_Tensao.mat). Todos os números e figuras do artigo podem ser reproduzidos com o notebook deste repositório.
+Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Frequência e Conteúdo Harmônico de Tensão por DFT Janelada: Uma Implementação Amostra a Amostra Orientada a Sistemas Embarcados"**. O PDF do artigo está na pasta [`artigo/`](artigo/), e o sinal de tensão analisado está em [`Sinal_Tensao.mat`](Sinal_Tensao.mat). Todos os números e figuras do artigo podem ser reproduzidos com o notebook deste repositório.
 
 ## Resultados em destaque
 
@@ -17,10 +17,11 @@ Este repositório acompanha o artigo **"Estimação em Tempo Real de Fasores, Fr
 | Harmônicas significativas | 2ª, 3ª, **5ª** (a mais forte, 1,1 % da fundamental), 7ª, 17ª e 19ª |
 | Distorção harmônica total (DHT) | **≈ 1,3 %** |
 | SNR | **≈ 31,1 dB** (SINAD ≈ 30,4 dB) |
-| Frequência de amostragem mais adequada | **7680 Hz** (128 amostras por ciclo de 60 Hz) |
+| Frequência de amostragem recomendada | **15 360 Hz** (256 amostras por ciclo) para medição e qualidade de energia; 7680 Hz é a menor taxa síncrona que atende aos critérios |
 | Eventos detectados | afundamento de tensão de 0,855 p.u. em ≈ 7,9 s e elevação de 1,178 p.u. em ≈ 21,9 s |
 | Frequência fundamental por dφ/dt | **≈ 59,92 Hz** (confere com FFT e passagens por zero) |
 | Frequência da 3ª harmônica por dφ/dt | **≈ 179,9 Hz** (f₃/f₁ ≈ 3,00) |
+| Atraso das estimativas | fasor ≈ 25 ms, frequência fundamental ≈ 50 ms, frequência da 3ª harmônica ≈ 0,55 s |
 
 ## Regras seguidas
 
@@ -54,7 +55,7 @@ O registro tem 269 503 amostras de tensão de fase. Antes das etapas, o notebook
 
 **(b) SNR.** Calculada pelo teorema de Parseval: fundamental em f₁ ± 5 Hz contra todo o resto, sem DC e sem as harmônicas 2 a 6. Quadro a quadro, ela varia de 25 a 40 dB e cai nos trechos com transitórios.
 
-**(c) Frequência de amostragem.** A escolha de 7680 Hz atende a Nyquist com folga e dá um número inteiro de amostras por ciclo, o que elimina o vazamento espectral. 128 amostras por ciclo é potência de 2, adequada à FFT radix-2. Na DFT de um ciclo de uma senoide pura, o erro de amplitude cai de 0,10 % (a 10 kHz) para 0,000 %.
+**(c) Frequência de amostragem.** Três critérios foram avaliados: Nyquist, sincronismo (número inteiro de amostras por ciclo, que elimina o vazamento espectral) e eficiência (potência de 2 por ciclo, adequada à FFT radix-2). Na DFT de um ciclo de uma senoide pura, o erro de amplitude cai de 0,10 % (a 10 kHz) para 0,000 % com taxa síncrona. A menor taxa que atende aos três critérios é 7680 Hz (128 amostras por ciclo). Para medição e qualidade de energia, porém, a recomendada é **15 360 Hz (256 amostras por ciclo)**, a taxa usada na prática em sistemas de potência, que também dá mais folga ao filtro anti-aliasing. Para proteção, o padrão é 4800 Hz (80 amostras por ciclo). O registro analisado não foi reamostrado: a janela de N = 500 amostras (exatamente 3 ciclos a 10 kHz) mantém a análise síncrona.
 
 **(d) Módulo e fase por DFT deslizante.** Janela de Hann com N = 500 amostras (exatamente 3 ciclos), calculada só nos bins de interesse (k = 3 para 60 Hz e k = 9 para 180 Hz). O método foi validado antes com um sinal sintético de frequências conhecidas.
 
@@ -124,9 +125,7 @@ v = sio.loadmat("Sinal_Tensao.mat")["Tensao_fase"].ravel()
 
 ## Artigo
 
-A pasta [`artigo/`](artigo/) traz o artigo completo no formato de conferência do IEEE:
-
-- o **PDF** pronto para leitura;
+A pasta [`artigo/`](artigo/) traz o artigo completo, em PDF, no formato de conferência do IEEE, e as figuras usadas nele em [`artigo/figuras/`](artigo/figuras/). Nas figuras do artigo, os módulos dos fasores aparecem em valor eficaz.
 
 ## Autores
 
